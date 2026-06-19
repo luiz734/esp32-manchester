@@ -8,6 +8,7 @@ shader = ExtResource("2_13yud")
 shader_parameter/line_thickness = 1.5
 shader_parameter/line_color = Color(0, 1, 0, 1)
 shader_parameter/amplitude = 0.8
+shader_parameter/buffer_size = 512
 
 [node name="Oscilloscope" type="Node2D" unique_id=737578523 node_paths=PackedStringArray("OutputTexture")]
 script = ExtResource("1_iyxo8")
@@ -16,6 +17,7 @@ OutputTexture = NodePath("Line2D/ColorRect")
 [node name="Line2D" type="Line2D" parent="." unique_id=559478060]
 
 [node name="ColorRect" type="ColorRect" parent="Line2D" unique_id=671430425]
+texture_filter = 2
 material = SubResource("ShaderMaterial_7wxel")
 custom_minimum_size = Vector2(1860, 500)
 offset_right = 40.0
