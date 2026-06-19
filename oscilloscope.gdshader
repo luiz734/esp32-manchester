@@ -1,54 +1,53 @@
 shader_type canvas_item;
 
-// filter_nearest is mandatory to read exact discrete states
 uniform sampler2D signal_data : filter_nearest;
-
 uniform float line_thickness = 2.0;
 uniform vec4 line_color : source_color = vec4(0.0, 1.0, 0.0, 1.0);
 uniform float amplitude = 0.8;
 uniform int buffer_size = 512;
 
-float get_wave(float x) {
-    float val = texture(signal_data, vec2(x, 0.5)).r;
-    return (val - 0.5) * amplitude + 0.5;
-}
+// Exact node resolution in pixels
+uniform vec2 rect_size = vec2(1024.0, 600.0);
 
-// Calculates the shortest distance between point p and line segment a-b
-float sd_segment(vec2 p, vec2 a, vec2 b) {
-    vec2 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
-    return length(pa - ba * h);
+float get_y(int index, float height) {
+    index = clamp(index, 0, buffer_size - 1);
+    float val = texelFetch(signal_data, ivec2(index, 0), 0).r;
+    return ((val - 0.5) * amplitude + 0.5) * height;
 }
 
 void fragment() {
-    float texel_size = 1.0 / float(buffer_size);
+    vec2 px = UV * rect_size;
+    float step_x = rect_size.x / float(buffer_size);
     
-    // Finds current, previous and next sample points
-    float x1 = floor(UV.x / texel_size) * texel_size;
-    float x0 = x1 - texel_size;
-    float x2 = x1 + texel_size;
+    int i = int(floor(px.x / step_x));
     
-    // Offset by half texel to sample the center of the data point
-    vec2 p0 = vec2(x0, get_wave(x0 + texel_size * 0.5));
-    vec2 p1 = vec2(x1, get_wave(x1 + texel_size * 0.5));
-    vec2 p2 = vec2(x2, get_wave(x2 + texel_size * 0.5));
+    float y_curr = get_y(i, rect_size.y);
+    float y_prev = get_y(i - 1, rect_size.y);
+    float y_next = get_y(i + 1, rect_size.y);
     
-    // Convert UV coordinates to physical pixel dimensions
-    vec2 scale = vec2(1.0 / max(fwidth(UV.x), 0.0001), 1.0 / max(fwidth(UV.y), 0.0001));
+    float x_left = float(i) * step_x;
+    float x_right = float(i + 1) * step_x;
     
-    vec2 pixel_pos = UV * scale;
-    vec2 pixel_p0 = p0 * scale;
-    vec2 pixel_p1 = p1 * scale;
-    vec2 pixel_p2 = p2 * scale;
+    // SDF Horizontal Segment
+    float dx_h = max(0.0, max(x_left - px.x, px.x - x_right));
+    float dy_h = px.y - y_curr;
+    float dist = sqrt(dx_h * dx_h + dy_h * dy_h);
     
-    // Calculates distance to the previous segment and next segment
-    float dist1 = sd_segment(pixel_pos, pixel_p0, pixel_p1);
-    float dist2 = sd_segment(pixel_pos, pixel_p1, pixel_p2);
+    // SDF Left Vertical Segment
+    float min_yl = min(y_prev, y_curr);
+    float max_yl = max(y_prev, y_curr);
+    float dy_vl = max(0.0, max(min_yl - px.y, px.y - max_yl));
+    float dx_vl = px.x - x_left;
+    dist = min(dist, sqrt(dx_vl * dx_vl + dy_vl * dy_vl));
     
-    // Extracts the closest distance to any part of the signal curve
-    float dist = min(dist1, dist2);
+    // SDF Right Vertical Segment
+    float min_yr = min(y_curr, y_next);
+    float max_yr = max(y_curr, y_next);
+    float dy_vr = max(0.0, max(min_yr - px.y, px.y - max_yr));
+    float dx_vr = px.x - x_right;
+    dist = min(dist, sqrt(dx_vr * dx_vr + dy_vr * dy_vr));
     
-    float alpha = 1.0 - smoothstep(line_thickness - 1.0, line_thickness + 1.0, dist);
-    
+    // Anti-aliasing using exact pixel metrics
+    float alpha = 1.0 - smoothstep(line_thickness - 1.0, line_thickness + 0.5, dist);
     COLOR = vec4(line_color.rgb, alpha * line_color.a);
 }

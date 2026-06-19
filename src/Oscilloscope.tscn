@@ -9,6 +9,7 @@ shader_parameter/line_thickness = 1.5
 shader_parameter/line_color = Color(0, 1, 0, 1)
 shader_parameter/amplitude = 0.8
 shader_parameter/buffer_size = 512
+shader_parameter/rect_size = Vector2(1024, 600)
 
 [node name="Oscilloscope" type="Node2D" unique_id=737578523 node_paths=PackedStringArray("OutputTexture")]
 script = ExtResource("1_iyxo8")

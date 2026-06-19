@@ -26,6 +26,7 @@ public partial class Oscilloscope : Node2D
         if (OutputTexture.Material is ShaderMaterial shaderMaterial)
         {
             shaderMaterial.SetShaderParameter("signal_data", _texture);
+            shaderMaterial.SetShaderParameter("rect_size", OutputTexture.Size);
         }
         
         SignalProvider = new MouseSignalProvider(GetViewport(), OutputTexture);
