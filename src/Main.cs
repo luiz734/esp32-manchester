@@ -32,11 +32,32 @@ public partial class Main : Control
         
         var bytes = Encoding.ASCII.GetBytes(message);
         var bytesEncrypted = _xorEncrypter.Encrypt(bytes);
-        
-        var stringBytes = string.Join(" ", bytes.Select(b => Convert.ToString(b, 2).PadLeft(8, '0')));
-        var stringBytesEncrypted = string.Join(" ", bytesEncrypted.Select(b => Convert.ToString(b, 2).PadLeft(8, '0')));
+
+        var stringBytes = GetFormattedBinaryString(bytes);
+        var stringBytesEncrypted = GetFormattedBinaryString(bytesEncrypted);
         
         ViewBinary.Text = stringBytes;
         ViewEncrypted.Text = stringBytesEncrypted;
+    }
+
+    public string GetFormattedBinaryString(byte[] dataBytes, bool applyBBCode = true)
+    {
+        string binaryText = string.Join(" ", dataBytes.Select(b => Convert.ToString(b, 2).PadLeft(8, '0')));
+
+        if (applyBBCode)
+        {
+            binaryText = binaryText.Replace("1", "[color=#a5d6a7]1[/color]");
+            binaryText = binaryText.Replace("0", "[color=#757575]0[/color]");
+        }
+
+        return binaryText;
+    }
+    
+    public byte[] GetExtendedAsciiBytes(string originalText)
+    {
+        Encoding extendedAsciiEncoding = Encoding.GetEncoding("iso-8859-1");
+        byte[] byteData = extendedAsciiEncoding.GetBytes(originalText);
+    
+        return byteData;
     }
 }
