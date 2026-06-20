@@ -15,8 +15,10 @@ public class CharMapDecoder : ITextCodec
     {
         _encoding = Encoding.GetEncoding(
             "iso-8859-1", 
-            new EncoderExceptionFallback(), 
-            new DecoderExceptionFallback()
+            // new EncoderExceptionFallback(), 
+            // new DecoderExceptionFallback()
+            new EncoderReplacementFallback("?"), 
+            new DecoderReplacementFallback("?")
         );
     }
 

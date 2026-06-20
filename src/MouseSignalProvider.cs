@@ -44,10 +44,8 @@ public class MouseSignalProvider : ISignalProvider
         // float ratio = Mathf.Clamp(mousePos.Y / screenWidth, 0.0f, 1.0f);
         // byte currentValue = (byte)(ratio * 255.0f);
         //
-        // // Shifts the array to the left to simulate a continuous timeline
         // Array.Copy(buffer, 1, buffer, 0, buffer.Length - 1);
         //
-        // // Inserts the new value at the end of the buffer
         // // buffer[buffer.Length - 1] = currentValue;
         // buffer[^1] = currentValue;
     }
