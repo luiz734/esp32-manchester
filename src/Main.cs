@@ -9,17 +9,29 @@ public partial class Main : Control
 {
     [Export] public TextEdit MessageInput { get; set; }
     [Export] public Button SendMessage { get; set; }
-    [Export] public RichTextLabel ViewBinary { get; set; }
+    [Export] public RichTextLabel viewACII { get; set; }
     [Export] public RichTextLabel ViewEncrypted { get; set; }
+    [Export] public CheckBox AsciiAsBinary { get; set; }
     
-    private XorEncrypter _xorEncrypter;
+    private ICipher _cipher;
+    private ITextCodec _textCodec;
     
 
     public override void _Ready()
     {
         base._Ready();
         SendMessage.Pressed += OnSendMessage;
-        _xorEncrypter = new XorEncrypter();
+        AsciiAsBinary.Toggled += OnAsciiAsBinaryToggled;
+        _cipher = new XorEncrypter();
+        _textCodec = new CharMapDecoder();
+    }
+
+    private void OnAsciiAsBinaryToggled(bool value)
+    {
+        var message = MessageInput.Text;
+        var asciiBytes = _textCodec.Encode(message);
+        var stringBytesACII = value ? GetFormattedBinaryString(asciiBytes) : GetFormattedDecimalString(asciiBytes);
+        viewACII.Text = stringBytesACII;
     }
 
     private void OnSendMessage()
@@ -30,15 +42,26 @@ public partial class Main : Control
             return;
         }
         
-        var bytes = Encoding.ASCII.GetBytes(message);
-        var bytesEncrypted = _xorEncrypter.Encrypt(bytes);
+        var asciiBytes = _textCodec.Encode(message);
+        var bytesEncrypted = _cipher.Encrypt(asciiBytes);
 
-        var stringBytes = GetFormattedBinaryString(bytes);
+        var stringBytesACII = AsciiAsBinary.IsPressed() ? GetFormattedBinaryString(asciiBytes) : GetFormattedDecimalString(asciiBytes);
         var stringBytesEncrypted = GetFormattedBinaryString(bytesEncrypted);
         
-        ViewBinary.Text = stringBytes;
+        viewACII.Text = stringBytesACII;
         ViewEncrypted.Text = stringBytesEncrypted;
     }
+    
+    public string GetFormattedDecimalString(byte[] dataBytes, bool applyBBCode = true)
+    {
+        if (!applyBBCode)
+        {
+            return string.Join(" ", dataBytes.Select(b => b.ToString("000")));
+        }
+
+        return string.Join(" ", dataBytes.Select(b => $"[color=#a5d6a7]{b:000}[/color]"));
+    }
+    
 
     public string GetFormattedBinaryString(byte[] dataBytes, bool applyBBCode = true)
     {

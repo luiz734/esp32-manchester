@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://bn1dxiws2qwxl"]
 
 [ext_resource type="FontFile" uid="uid://3d5hxjl0e4ok" path="res://JetBrainsMono-Regular.ttf" id="1_hxewf"]
+[ext_resource type="Texture2D" uid="uid://b7hmkheaed7ij" path="res://assets/checkbox-checked.png" id="1_qmtj8"]
+[ext_resource type="Texture2D" uid="uid://c5gh5wm8bptf0" path="res://assets/checkbox.png" id="2_wwiaa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmtj8"]
 bg_color = Color(0.23921569, 0.54901963, 0.19215687, 1)
@@ -28,6 +30,9 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 shadow_size = 3
 shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2neni"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxewf"]
 content_margin_left = 20.0
@@ -77,11 +82,39 @@ Button/styles/focus = SubResource("StyleBoxFlat_qmtj8")
 Button/styles/hover = SubResource("StyleBoxFlat_wwiaa")
 Button/styles/normal = SubResource("StyleBoxFlat_qmtj8")
 Button/styles/pressed = SubResource("StyleBoxFlat_pt3t6")
+CheckBox/colors/checkbox_checked_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/checkbox_unchecked_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/font_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/font_disabled_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/font_focus_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/font_hover_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/colors/font_outline_color = Color(0, 0, 0, 1)
+CheckBox/colors/font_pressed_color = Color(0.972549, 0.8980392, 0.84313726, 1)
+CheckBox/constants/check_v_offset = 0
+CheckBox/constants/h_separation = 0
+CheckBox/constants/outline_size = 0
+CheckBox/font_sizes/font_size = 32
+CheckBox/fonts/font = null
+CheckBox/icons/checked = ExtResource("1_qmtj8")
+CheckBox/icons/checked_disabled = null
+CheckBox/icons/radio_checked = null
+CheckBox/icons/radio_checked_disabled = null
+CheckBox/icons/radio_unchecked = null
+CheckBox/icons/radio_unchecked_disabled = null
+CheckBox/icons/unchecked = ExtResource("2_wwiaa")
+CheckBox/icons/unchecked_disabled = null
+CheckBox/styles/disabled = null
+CheckBox/styles/focus = SubResource("StyleBoxFlat_2neni")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_2neni")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxFlat_2neni")
+CheckBox/styles/normal = SubResource("StyleBoxFlat_2neni")
+CheckBox/styles/pressed = SubResource("StyleBoxFlat_2neni")
 RichTextLabel/colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
 RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
-RichTextLabel/colors/font_selected_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/font_selected_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
 RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 1)
-RichTextLabel/colors/selection_color = Color(0, 0, 0, 1)
+RichTextLabel/colors/selection_color = Color(0.43529412, 0.4509804, 0.56078434, 1)
 RichTextLabel/colors/table_border = Color(0, 0, 0, 1)
 RichTextLabel/colors/table_even_row_bg = Color(0, 0, 0, 1)
 RichTextLabel/colors/table_odd_row_bg = Color(0, 0, 0, 1)
